@@ -29,7 +29,7 @@ export default function Header({ liveStatus }: HeaderProps) {
       <div className="relative mx-auto flex h-20 max-w-[1700px] items-center justify-between gap-2 border-b border-gold/40 bg-black px-3 shadow-[0_1px_18px_rgba(255,184,0,0.25)] sm:h-24 sm:px-8">
         <a href="#home" className="group relative flex h-16 w-44 items-center justify-center sm:h-20 sm:w-56" aria-label={`${site.name} home`}>
           <img
-            src="/images/rs-pistol.png"
+            src={`${import.meta.env.BASE_URL}images/rs-pistol.png`}
             alt={`${site.name} RS pistol logo`}
             className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
           />

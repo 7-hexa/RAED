@@ -14,7 +14,7 @@ export const site = {
    */
   background: {
     enabled: true,
-    videoMp4: '/videos/background.mp4',
-    videoWebm: '/videos/background.webm',
+    videoMp4: `${import.meta.env.BASE_URL}videos/background.mp4`,
+    videoWebm: `${import.meta.env.BASE_URL}videos/background.webm`,
   },
 } as const
