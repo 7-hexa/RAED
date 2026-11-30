@@ -5,6 +5,8 @@ React + TypeScript + Vite + Tailwind CSS + Framer Motion + Lucide.
 ## Live site
 [https://7-hexa.github.io/RAED/](https://7-hexa.github.io/RAED/)
 
+GitHub Pages serves the built files from the `gh-pages` branch. Rebuild and publish that branch after changing the site.
+
 ## Run (VS Code terminal)
 ```bash
 npm install
