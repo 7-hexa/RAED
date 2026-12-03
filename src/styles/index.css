@@ -156,7 +156,7 @@ body * {
 }
 
 .intro-progress {
-  animation: introBar 2.1s cubic-bezier(.32,.6,.35,1) both;
+  animation: introBar 0.65s cubic-bezier(.32,.6,.35,1) both;
 }
 
 :focus-visible {

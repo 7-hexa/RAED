@@ -24,7 +24,7 @@ export default function Background() {
 
     const updateProgress = () => {
       const elapsed = performance.now() - startedAt
-      const progress = Math.min(100, Math.floor((elapsed / 2200) * 100))
+      const progress = Math.min(100, Math.floor((elapsed / 650) * 100))
       setLoadingPercent(progress)
 
       if (progress < 100) {
@@ -93,7 +93,7 @@ export default function Background() {
             muted
             loop
             playsInline
-            preload="metadata"
+            preload="none"
             onCanPlay={() => setReady(true)}
             onError={() => setVideoFailed(true)}
             aria-hidden="true"

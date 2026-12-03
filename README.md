@@ -19,7 +19,7 @@ npm run build      # type-check + production build
 2. Tweak or disable in `src/config/site.ts` (`background.enabled`).
    The page stays black while the video loads; the built-in scene appears only if video playback is disabled or fails.
 If no video is found, the built-in Los Santos vector scene is shown instead.
-A small pause button appears bottom-right when the video is playing.
+A small pause button appears bottom-right when the video is playing. Video playback is deferred until ENTER, and the Kick player loads when scrolled into view to keep startup quick.
 For clearer playback without the original video's 60 fps load, the background uses H.264 at 1080p/30 fps with AAC audio. Use 720p/30 fps instead on slower devices.
 
 ## Font

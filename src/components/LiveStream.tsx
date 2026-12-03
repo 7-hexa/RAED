@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import { kickChannel } from '../config/socials'
@@ -16,8 +17,28 @@ const statusLabels: Record<KickLiveStatus, string> = {
 }
 
 export default function LiveStream({ status }: LiveStreamProps) {
+  const playerContainerRef = useRef<HTMLDivElement>(null)
+  const [playerVisible, setPlayerVisible] = useState(false)
   const isLive = status === 'live'
   const channelUrl = `https://kick.com/${kickChannel}`
+
+  useEffect(() => {
+    const container = playerContainerRef.current
+    if (!container) return
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setPlayerVisible(true)
+          observer.disconnect()
+        }
+      },
+      { rootMargin: '100px' },
+    )
+
+    observer.observe(container)
+    return () => observer.disconnect()
+  }, [])
 
   return (
     <motion.section
@@ -53,15 +74,18 @@ export default function LiveStream({ status }: LiveStreamProps) {
           </div>
         </div>
 
-        <div className="aspect-video w-full bg-black">
-          <iframe
-            src={`https://player.kick.com/${kickChannel}?autoplay=true&muted=true`}
-            title="RAED live stream on Kick"
-            className="h-full w-full border-0"
-            allow="autoplay; picture-in-picture; encrypted-media"
-            allowFullScreen
-            loading="lazy"
-          />
+        <div ref={playerContainerRef} className="aspect-video w-full bg-black">
+          {playerVisible ? (
+            <iframe
+              src={`https://player.kick.com/${kickChannel}?autoplay=true&muted=true`}
+              title="RAED live stream on Kick"
+              className="h-full w-full border-0"
+              allow="autoplay; picture-in-picture; encrypted-media"
+              allowFullScreen
+            />
+          ) : (
+            <div className="h-full w-full animate-pulse bg-gradient-to-br from-zinc-900 via-black to-zinc-950" aria-hidden="true" />
+          )}
         </div>
       </div>
     </motion.section>
