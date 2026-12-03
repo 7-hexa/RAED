@@ -1,1 +1,1 @@
-rs-pistol.png is the logo shown in the site header.
+rs-pistol.webp is the optimized logo shown in the site header.
